@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooking To-Do List Generator</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Generate a daily cooking plan, consolidated grocery list, and calculate budget feasibility with allergen and price substitutions.">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- App Header -->
+    <header class="app-header">
+      <h1>Cooking To-Do List Generator</h1>
+      <p>Plan your daily meals, consolidate groceries, and balance your budget effortlessly.</p>
+    </header>
+
+    <!-- Main Grid Content -->
+    <main class="app-grid">
+      
+      <!-- Input Panel (Left Column) -->
+      <section class="form-panel card">
+        <h2 class="text-xl font-bold mb-5 text-gray-800 flex items-center gap-2">
+          <i class="fas fa-sliders text-primary"></i> Planner Settings
+        </h2>
+        
+        <form id="generator-form">
+          <!-- Budget Input -->
+          <div class="form-group">
+            <label for="input-budget">Daily Budget (INR)</label>
+            <div class="relative">
+              <input type="number" id="input-budget" class="input-style" value="500" min="50" step="10" required>
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">₹</span>
+            </div>
+          </div>
+
+          <!-- Dietary Preference -->
+          <div class="form-group">
+            <label for="input-dietary">Dietary Preference</label>
+            <select id="input-dietary" class="input-style">
+              <option value="veg">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="non-veg">Non-Vegetarian</option>
+            </select>
+          </div>
+
+          <!-- Allergy / Restrictions -->
+          <div class="form-group">
+            <label for="input-allergies">Allergies / Restrictions</label>
+            <input type="text" id="input-allergies" class="input-style" placeholder="e.g. nuts, dairy, gluten (optional)">
+          </div>
+
+          <!-- Time Available Today -->
+          <div class="form-group">
+            <label>Cooking Time Available Today</label>
+            <div class="time-options">
+              <label class="time-card">
+                <input type="radio" name="timeAvailable" value="under 30">
+                <span class="time-card-content">
+                  <i class="far fa-circle-dot"></i> Under 30 mins
+                </span>
+              </label>
+              
+              <label class="time-card">
+                <input type="radio" name="timeAvailable" value="30-60" checked>
+                <span class="time-card-content">
+                  <i class="far fa-circle-dot"></i> 30 - 60 mins
+                </span>
+              </label>
+
+              <label class="time-card">
+                <input type="radio" name="timeAvailable" value="60+">
+                <span class="time-card-content">
+                  <i class="far fa-circle-dot"></i> 60+ mins
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-compass"></i> Generate Plan
+          </button>
+        </form>
+      </section>
+
+      <!-- Output Panel (Right Column) -->
+      <section id="results-panel" class="results-panel">
+        
+        <!-- Meal Plan Section -->
+        <div class="meal-plan-section">
+          <h2><i class="fas fa-utensils text-primary"></i> Generated Meal Plan</h2>
+          <div id="meal-plan-container" class="meal-grid">
+            <!-- Meal cards loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Budget Feasibility Analysis Dashboard -->
+        <div id="feasibility-container" class="feasibility-card card">
+          <!-- Budget and substitution suggestions loaded dynamically -->
+        </div>
+
+        <!-- Consolidated Grocery List Section -->
+        <div class="grocery-section">
+          <h2><i class="fas fa-shopping-basket text-primary"></i> Consolidated Grocery List</h2>
+          <div class="table-wrapper">
+            <table class="grocery-table">
+              <thead>
+                <tr>
+                  <th>Ingredient</th>
+                  <th>Amount</th>
+                  <th>Meal Use</th>
+                  <th class="text-right">Estimated Cost</th>
+                </tr>
+              </thead>
+              <tbody id="grocery-table-body">
+                <!-- Grocery items loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
